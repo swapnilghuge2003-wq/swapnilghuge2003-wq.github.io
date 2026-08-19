@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Swapnil Ghuge — Pharmaceutics Researcher</title>
+<meta name="description" content="Swapnil Ghuge — Pharmaceutics researcher specializing in dissolution science and amorphous solid dispersions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:        #FAF8F3;
+    --ink-raised: #F3EFE6;
+    --panel:      #FFFFFF;
+    --parchment:  #23241F;
+    --parchment-dim: #55564C;
+    --amber:      #A8672B;
+    --amber-soft: rgba(168,103,43,0.09);
+    --teal:       #2F6D63;
+    --grey:       #8C8A7C;
+    --line:       rgba(35,36,31,0.10);
+    --line-strong:rgba(35,36,31,0.16);
+
+    --serif: 'Source Serif 4', Georgia, serif;
+    --sans:  'Inter', -apple-system, sans-serif;
+    --mono:  'JetBrains Mono', 'SF Mono', monospace;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  html { scroll-behavior:smooth; }
+
+  body{
+    background:var(--ink);
+    color:var(--parchment);
+    font-family:var(--sans);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important; }
+  }
+
+  a { color:inherit; }
+  a:focus-visible, button:focus-visible { outline:2px solid var(--amber); outline-offset:3px; }
+
+  .wrap{
+    max-width:920px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  /* ---------- Nav ---------- */
+  header.nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(250,248,243,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:920px; margin:0 auto; padding:18px 32px;
+    display:flex; justify-content:space-between; align-items:center;
+  }
+  .nav-mark{
+    font-family:var(--mono); font-size:13px; letter-spacing:0.06em;
+    color:var(--parchment); text-decoration:none; font-weight:500;
+  }
+  .nav-mark span{ color:var(--amber); }
+  .nav-links{ display:flex; gap:28px; list-style:none; }
+  .nav-links a{
+    font-family:var(--mono); font-size:12px; letter-spacing:0.08em;
+    text-transform:uppercase; text-decoration:none; color:var(--grey);
+    transition:color .2s ease;
+  }
+  .nav-links a:hover{ color:var(--amber); }
+  @media (max-width:640px){ .nav-links{ gap:16px; } .nav-links a{ font-size:11px; } }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    padding:88px 0 64px;
+    border-bottom:1px solid var(--line);
+    position:relative;
+  }
+  .hero-tag{
+    font-family:var(--mono); font-size:12px; letter-spacing:0.12em;
+    color:var(--amber); text-transform:uppercase;
+    display:flex; align-items:center; gap:10px; margin-bottom:28px;
+  }
+  .hero-tag::before{
+    content:''; width:7px; height:7px; border-radius:50%;
+    background:var(--amber); box-shadow:0 0 0 3px var(--amber-soft);
+  }
+  h1{
+    font-family:var(--serif); font-weight:600;
+    font-size:clamp(2.4rem, 5.5vw, 3.6rem);
+    line-height:1.08; letter-spacing:-0.01em;
+    color:var(--parchment); max-width:14ch;
+  }
+  .hero-role{
+    font-family:var(--sans); font-weight:500; font-size:1.05rem;
+    color:var(--parchment-dim); margin-top:20px; max-width:44ch;
+  }
+  .hero-role em{ font-style:normal; color:var(--teal); }
+
+  .hero-grid{
+    display:grid; grid-template-columns:1.1fr 0.9fr; gap:56px;
+    align-items:center; margin-top:8px;
+  }
+  @media (max-width:800px){ .hero-grid{ grid-template-columns:1fr; gap:40px; } }
+
+  .curve-box{
+    background:var(--panel); border:1px solid var(--line-strong);
+    border-radius:6px; padding:22px 22px 16px;
+    box-shadow:0 1px 3px rgba(35,36,31,0.06), 0 8px 24px rgba(35,36,31,0.04);
+  }
+  .curve-label{
+    display:flex; justify-content:space-between; align-items:baseline;
+    font-family:var(--mono); font-size:10.5px; letter-spacing:0.05em;
+    color:var(--grey); text-transform:uppercase; margin-bottom:10px;
+  }
+  .curve-label b{ color:var(--parchment-dim); font-weight:500; }
+  .curve-svg{ width:100%; height:auto; display:block; }
+  .curve-path{
+    stroke-dasharray:520; stroke-dashoffset:520;
+    animation:draw 2.1s ease-out .3s forwards;
+  }
+  .curve-path-2{
+    stroke-dasharray:520; stroke-dashoffset:520;
+    animation:draw 2.1s ease-out .6s forwards;
+  }
+  @keyframes draw{ to{ stroke-dashoffset:0; } }
+  .curve-dot{ opacity:0; animation:fadein .6s ease-out 2.2s forwards; }
+  @keyframes fadein{ to{opacity:1;} }
+  .curve-foot{
+    display:flex; justify-content:space-between;
+    font-family:var(--mono); font-size:10px; color:var(--grey);
+    margin-top:6px; padding-top:10px; border-top:1px solid var(--line);
+  }
+  .curve-foot .k1::before{ content:'●'; color:var(--amber); margin-right:5px; font-size:8px; }
+  .curve-foot .k2::before{ content:'●'; color:var(--teal); margin-right:5px; font-size:8px; }
+
+  .hero-stats{ display:flex; gap:0; margin-top:36px; flex-wrap:wrap; }
+  .stat{ padding-right:32px; margin-right:32px; border-right:1px solid var(--line); }
+  .stat:last-child{ border-right:none; }
+  .stat b{
+    display:block; font-family:var(--serif); font-size:1.7rem; color:var(--parchment);
+    font-weight:600;
+  }
+  .stat span{ font-family:var(--mono); font-size:10.5px; color:var(--grey); text-transform:uppercase; letter-spacing:0.05em; }
+
+  /* ---------- Section scaffolding ---------- */
+  section{ padding:64px 0; border-bottom:1px solid var(--line); }
+  section:last-of-type{ border-bottom:none; }
+  .tag{
+    font-family:var(--mono); font-size:11.5px; letter-spacing:0.14em;
+    color:var(--amber); text-transform:uppercase; margin-bottom:18px;
+    display:inline-block;
+  }
+  .tag::before{ content:'[ '; }
+  .tag::after{ content:' ]'; }
+  h2{
+    font-family:var(--serif); font-weight:600; font-size:1.7rem;
+    color:var(--parchment); margin-bottom:28px; max-width:26ch;
+  }
+  p.lede{ font-size:1.02rem; color:var(--parchment-dim); max-width:62ch; margin-bottom:18px; }
+
+  /* ---------- Research ---------- */
+  .research-block{ display:grid; grid-template-columns:1fr; gap:20px; margin-top:32px; }
+  .finding{
+    background:var(--panel); border:1px solid var(--line-strong);
+    border-radius:6px; padding:22px 24px;
+    display:grid; grid-template-columns:110px 1fr; gap:20px; align-items:start;
+    box-shadow:0 1px 3px rgba(35,36,31,0.05);
+  }
+  @media (max-width:640px){ .finding{ grid-template-columns:1fr; gap:8px; } }
+  .finding .metric{
+    font-family:var(--mono); font-size:11px; color:var(--teal);
+    text-transform:uppercase; letter-spacing:0.04em; line-height:1.5;
+  }
+  .finding .metric b{ display:block; font-family:var(--serif); font-size:1.3rem; color:var(--parchment); font-weight:600; }
+  .finding p{ font-size:0.95rem; color:var(--parchment-dim); }
+  .finding p b{ color:var(--parchment); font-weight:600; }
+
+  .toolkit{ margin-top:36px; }
+  .toolkit-cats{ display:grid; grid-template-columns:repeat(2,1fr); gap:24px 32px; }
+  @media (max-width:640px){ .toolkit-cats{ grid-template-columns:1fr; } }
+  .toolkit-cat h3{
+    font-family:var(--mono); font-size:11px; letter-spacing:0.08em;
+    color:var(--grey); text-transform:uppercase; margin-bottom:10px;
+    padding-bottom:8px; border-bottom:1px solid var(--line);
+  }
+  .toolkit-cat ul{ list-style:none; }
+  .toolkit-cat li{
+    font-size:0.92rem; color:var(--parchment-dim); padding:5px 0;
+    display:flex; gap:8px;
+  }
+  .toolkit-cat li::before{ content:'—'; color:var(--amber); flex-shrink:0; }
+
+  /* ---------- Phase figure ---------- */
+  .phase-figure{ margin-top:48px; }
+  .phase-grid{ display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-top:20px; }
+  @media (max-width:640px){ .phase-grid{ grid-template-columns:1fr; } }
+  .phase-card{
+    background:var(--panel); border:1px solid var(--line-strong);
+    border-radius:6px; overflow:hidden;
+    box-shadow:0 1px 3px rgba(35,36,31,0.05);
+  }
+  .phase-card-head{
+    display:flex; justify-content:space-between; align-items:baseline;
+    padding:16px 20px 0;
+  }
+  .phase-card-head h4{
+    font-family:var(--serif); font-size:1.05rem; font-weight:600; color:var(--parchment);
+  }
+  .phase-card-head span{
+    font-family:var(--mono); font-size:10px; letter-spacing:0.04em;
+    color:var(--grey); text-transform:uppercase;
+  }
+  .phase-svg-wrap{ padding:14px 20px 4px; }
+  .phase-card p{
+    font-size:0.88rem; color:var(--parchment-dim);
+    padding:0 20px 20px;
+  }
+  .phase-card.crystalline .phase-card-head span{ color:var(--teal); }
+  .phase-card.amorphous .phase-card-head span{ color:var(--amber); }
+  .phase-caption{
+    font-family:var(--mono); font-size:11px; color:var(--grey);
+    margin-top:16px; line-height:1.7; max-width:66ch;
+  }
+  .phase-caption b{ color:var(--parchment-dim); font-weight:500; }
+
+  /* ---------- Education / Experience timeline ---------- */
+  .entry{ padding:26px 0; border-top:1px solid var(--line); display:grid; grid-template-columns:130px 1fr; gap:24px; }
+  .entry:first-of-type{ border-top:none; }
+  @media (max-width:640px){ .entry{ grid-template-columns:1fr; gap:6px; } }
+  .entry-date{ font-family:var(--mono); font-size:12px; color:var(--amber); letter-spacing:0.03em; }
+  .entry h3{ font-family:var(--serif); font-size:1.15rem; color:var(--parchment); font-weight:600; margin-bottom:4px; }
+  .entry .org{ font-family:var(--sans); font-size:0.88rem; color:var(--teal); margin-bottom:10px; font-weight:500; }
+  .entry ul{ list-style:none; }
+  .entry li{ font-size:0.92rem; color:var(--parchment-dim); padding:4px 0 4px 16px; position:relative; }
+  .entry li::before{ content:'·'; position:absolute; left:0; color:var(--grey); }
+  .entry .cgpa{
+    display:inline-block; font-family:var(--mono); font-size:10.5px;
+    color:var(--parchment); background:var(--amber-soft); border:1px solid rgba(192,138,62,0.35);
+    padding:3px 9px; border-radius:20px; margin-top:8px;
+  }
+
+  /* ---------- Awards strip ---------- */
+  .awards{ display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line-strong); border:1px solid var(--line-strong); border-radius:6px; overflow:hidden; margin-top:8px; }
+  @media (max-width:700px){ .awards{ grid-template-columns:1fr 1fr; } }
+  @media (max-width:440px){ .awards{ grid-template-columns:1fr; } }
+  .award{ background:var(--panel); padding:20px; }
+  .award b{ display:block; font-family:var(--serif); font-size:1.3rem; color:var(--amber); font-weight:600; }
+  .award span{ font-family:var(--mono); font-size:10.5px; color:var(--grey); text-transform:uppercase; letter-spacing:0.03em; }
+
+  /* ---------- Contact ---------- */
+  .contact-grid{ display:flex; flex-wrap:wrap; gap:14px; margin-top:28px; }
+  .contact-link{
+    display:flex; align-items:center; gap:10px;
+    font-family:var(--sans); font-size:0.92rem; font-weight:500;
+    color:var(--parchment); text-decoration:none;
+    border:1px solid var(--line-strong); border-radius:6px;
+    padding:13px 18px; transition:border-color .2s ease, background .2s ease;
+  }
+  .contact-link:hover{ border-color:var(--amber); background:var(--amber-soft); }
+  .contact-link .ic{ color:var(--amber); font-family:var(--mono); font-size:13px; }
+
+  footer{ padding:36px 0 56px; }
+  footer p{ font-family:var(--mono); font-size:11px; color:var(--grey); }
+
+  ::selection{ background:var(--amber); color:var(--panel); }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a href="#top" class="nav-mark">S<span>·</span>GHUGE</a>
+    <ul class="nav-links">
+      <li><a href="#research">Research</a></li>
+      <li><a href="#background">Background</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section class="hero" id="top">
+    <div class="hero-tag">Prospective PhD Candidate · Pharmaceutics</div>
+    <h1>Swapnil Ghuge</h1>
+    <p class="hero-role">Pharmaceutics graduate (M.S., NIPER S.A.S. Nagar) with a research background in the physical chemistry and dissolution behaviour of Ionic Polymer based amorphous solid dispersions (ASDs) under supervison of Dr. A. K. Bansal.</p>
+    <p class="hero-role">My characterisation toolkit spans DSC, PXRD, FTIR, TEM, CLSM and polarised light microscopy for probing particle size, morphology and phase behaviour. Enthusiastic and curious to learn new things and contribute to better formulation and health outcomes.</p>
+
+    <div class="hero-grid" style="margin-top:44px;">
+      <div>
+        <div class="hero-stats">
+          <div class="stat"><b>9.3</b><span>CGPA · NIPER M.S.</span></div>
+          <div class="stat"><b>AIR 20</b><span>NIPER JEE 2024</span></div>
+          <div class="stat"><b>6</b><span>Characterisation techniques</span></div>
+        </div>
+      </div>
+
+      <div class="curve-box">
+        <div class="curve-label"><span>Fig. 1 — <b>Release Synchrony</b></span><span>ξ &lt; 0.1</span></div>
+        <svg class="curve-svg" viewBox="0 0 320 140" fill="none">
+          <line x1="0" y1="130" x2="320" y2="130" stroke="rgba(35,36,31,0.15)" stroke-width="1"/>
+          <path class="curve-path" d="M4 128 C 60 122, 90 60, 140 40 C 190 24, 230 20, 316 18" stroke="#C08A3E" stroke-width="2.2" stroke-linecap="round"/>
+          <path class="curve-path-2" d="M4 130 C 70 128, 110 100, 160 70 C 210 44, 250 30, 316 24" stroke="#4C8880" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="4 4"/>
+          <circle class="curve-dot" cx="316" cy="18" r="3.5" fill="#C08A3E"/>
+          <circle class="curve-dot" cx="316" cy="24" r="3.5" fill="#4C8880"/>
+        </svg>
+        <div class="curve-foot">
+          <span class="k1">Drug release</span>
+          <span class="k2">Polymer release</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="research">
+    <span class="tag">Research</span>
+    <h2>Buffer capacity, nanodroplets, and the unstirred water layer</h2>
+    <p class="lede">My master's thesis asked a mechanistic question: how does the buffer capacity of a dissolution medium change the microenvironmental pH at the unstirred water layer — and does that, in turn, control nanodroplet supersaturation behaviour during dissolution of ionic polymer–based amorphous solid dispersions?</p>
+    <p class="lede">I built the model system around Aprepitant (a poorly soluble BCS Class IV compound) formulated with Eudragit L100-55 via spray drying, then characterised the resulting particles across morphology, phase behaviour, and interaction strength before connecting those solid-state properties back to dissolution performance using predictive thermodynamic frameworks.</p>
+
+    <div class="research-block">
+      <div class="finding">
+        <div class="metric">Tg shift<b>127–134°C</b></div>
+        <p><b>Drug-polymer interaction, not plasticisation.</b> Dual-Tg DSC analysis showed ASD blend glass transition temperatures exceeding the pure polymer Tg (123.5°C) — evidence of genuine molecular interaction rather than simple plasticisation.</p>
+      </div>
+      <div class="finding">
+        <div class="metric">Rescigno Index<b>ξ &lt; 0.1</b></div>
+        <p><b>High release synchrony.</b> Applying the Rescigno Index confirmed tightly coupled drug and polymer release, indicating the ASD retained structural integrity throughout dissolution rather than degrading unevenly.</p>
+      </div>
+      <div class="finding">
+        <div class="metric">Frameworks<b>3 models</b></div>
+        <p><b>Miscibility, quantified.</b> Combined Flory-Huggins chi parameter and Gordon-Taylor/Fox equation modelling to quantify drug-polymer miscibility, moving beyond qualitative characterisation to predictive structure.</p>
+      </div>
+    </div>
+
+    <div class="toolkit">
+      <h2 style="font-size:1.25rem; margin-top:44px;">Characterisation &amp; analysis toolkit</h2>
+      <div class="toolkit-cats">
+        <div class="toolkit-cat">
+          <h3>Particle &amp; solid-state</h3>
+          <ul>
+            <li>DSC — standard &amp; modulated</li>
+            <li>PXRD, FTIR spectroscopy</li>
+            <li>TEM, SEM</li>
+            <li>Polarised light &amp; confocal (CLSM) microscopy</li>
+          </ul>
+        </div>
+        <div class="toolkit-cat">
+          <h3>Dissolution &amp; processing</h3>
+          <ul>
+            <li>USP Apparatus I, II, IV</li>
+            <li>Spray drying, freeze drying</li>
+            <li>Wet granulation</li>
+          </ul>
+        </div>
+        <div class="toolkit-cat">
+          <h3>Thermodynamic modelling</h3>
+          <ul>
+            <li>Flory-Huggins χ parameter</li>
+            <li>Gordon-Taylor / Fox equation</li>
+            <li>Rescigno Index</li>
+            <li>Van Slyke buffer capacity</li>
+          </ul>
+        </div>
+        <div class="toolkit-cat">
+          <h3>Analytical &amp; computational</h3>
+          <ul>
+            <li>HPLC, UV-Vis spectroscopy, DLS</li>
+            <li>Contact angle measurement</li>
+            <li>Python, OriginPro</li>
+            <li>Material Studio, Vega</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase-figure">
+      <h2 style="font-size:1.25rem;">Fig. 2 — Crystalline order vs. amorphous disorder</h2>
+      <p class="lede" style="margin-top:-8px;">The entire premise of ASD formulation rests on this distinction. Forcing an API into the amorphous state removes the lattice energy penalty of dissolution — but creates a thermodynamically metastable system that a polymer matrix, and the dissolution medium itself, must kinetically stabilise.</p>
+
+      <div class="phase-grid">
+        <div class="phase-card crystalline">
+          <div class="phase-card-head">
+            <h4>Crystalline API</h4>
+            <span>Long-range order</span>
+          </div>
+          <div class="phase-svg-wrap">
+            <svg viewBox="0 0 260 160" width="100%" height="auto">
+              <defs>
+                <pattern id="latticeGrid" width="32" height="32" patternUnits="userSpaceOnUse">
+                  <line x1="0" y1="0" x2="32" y2="0" stroke="rgba(47,109,99,0.22)" stroke-width="1"/>
+                  <line x1="0" y1="0" x2="0" y2="32" stroke="rgba(47,109,99,0.22)" stroke-width="1"/>
+                </pattern>
+              </defs>
+              <rect x="8" y="8" width="244" height="144" fill="url(#latticeGrid)"/>
+              <g fill="#4C8880">
+                <!-- ordered lattice of nodes -->
+                <circle cx="24" cy="24" r="5"/><circle cx="56" cy="24" r="5"/><circle cx="88" cy="24" r="5"/><circle cx="120" cy="24" r="5"/><circle cx="152" cy="24" r="5"/><circle cx="184" cy="24" r="5"/><circle cx="216" cy="24" r="5"/><circle cx="248" cy="24" r="5"/>
+                <circle cx="24" cy="56" r="5"/><circle cx="56" cy="56" r="5"/><circle cx="88" cy="56" r="5"/><circle cx="120" cy="56" r="5"/><circle cx="152" cy="56" r="5"/><circle cx="184" cy="56" r="5"/><circle cx="216" cy="56" r="5"/><circle cx="248" cy="56" r="5"/>
+                <circle cx="24" cy="88" r="5"/><circle cx="56" cy="88" r="5"/><circle cx="88" cy="88" r="5"/><circle cx="120" cy="88" r="5"/><circle cx="152" cy="88" r="5"/><circle cx="184" cy="88" r="5"/><circle cx="216" cy="88" r="5"/><circle cx="248" cy="88" r="5"/>
+                <circle cx="24" cy="120" r="5"/><circle cx="56" cy="120" r="5"/><circle cx="88" cy="120" r="5"/><circle cx="120" cy="120" r="5"/><circle cx="152" cy="120" r="5"/><circle cx="184" cy="120" r="5"/><circle cx="216" cy="120" r="5"/><circle cx="248" cy="120" r="5"/>
+                <circle cx="24" cy="152" r="5"/><circle cx="56" cy="152" r="5"/><circle cx="88" cy="152" r="5"/><circle cx="120" cy="152" r="5"/><circle cx="152" cy="152" r="5"/><circle cx="184" cy="152" r="5"/><circle cx="216" cy="152" r="5"/><circle cx="248" cy="152" r="5"/>
+              </g>
+            </svg>
+          </div>
+          <p>Periodic molecular packing. Thermodynamically stable, but the lattice energy that must be overcome for dissolution directly limits aqueous solubility — the core problem for BCS Class II/IV compounds.</p>
+        </div>
+
+        <div class="phase-card amorphous">
+          <div class="phase-card-head">
+            <h4>Amorphous Solid Dispersion</h4>
+            <span>No long-range order</span>
+          </div>
+          <div class="phase-svg-wrap">
+            <svg viewBox="0 0 260 160" width="100%" height="auto">
+              <rect x="8" y="8" width="244" height="144" fill="rgba(168,103,43,0.05)"/>
+              <!-- polymer matrix strands -->
+              <g stroke="rgba(35,36,31,0.22)" stroke-width="1.5" fill="none">
+                <path d="M10 30 Q 60 10, 100 40 T 250 25"/>
+                <path d="M10 75 Q 70 55, 130 85 T 250 70"/>
+                <path d="M10 120 Q 55 100, 110 130 T 250 118"/>
+                <path d="M10 150 Q 90 135, 150 150 T 250 140"/>
+              </g>
+              <!-- scattered API molecules, random positions -->
+              <g fill="#C08A3E">
+                <circle cx="34" cy="22" r="5"/><circle cx="78" cy="45" r="4.5"/><circle cx="112" cy="18" r="5.5"/>
+                <circle cx="150" cy="52" r="4"/><circle cx="196" cy="30" r="5"/><circle cx="230" cy="58" r="4.5"/>
+                <circle cx="58" cy="82" r="5"/><circle cx="140" cy="68" r="4"/><circle cx="180" cy="95" r="5.5"/>
+                <circle cx="24" cy="105" r="4.5"/><circle cx="96" cy="112" r="5"/><circle cx="220" cy="100" r="4"/>
+                <circle cx="66" cy="140" r="5"/><circle cx="128" cy="125" r="4.5"/><circle cx="170" cy="145" r="5.5"/>
+                <circle cx="238" cy="130" r="4"/><circle cx="10" cy="145" r="4.5"/>
+              </g>
+            </svg>
+          </div>
+          <p>API molecules dispersed within a polymer matrix (here, Eudragit L100-55) with no periodic packing. Higher apparent solubility — but metastable, and prone to recrystallisation or phase separation without the right stabilising interactions.</p>
+        </div>
+      </div>
+
+      <p class="phase-caption">In my thesis system, dual-Tg DSC placed the ASD blend Tg <b>above</b> the pure polymer Tg (127–134°C vs. 123.5°C) — evidence that drug and polymer were genuinely interacting at the molecular level, not simply co-existing. That interaction is what keeps the amorphous form kinetically trapped long enough to dissolve before it can recrystallise.</p>
+    </div>
+  </section>
+
+  <section id="background">
+    <span class="tag">Education</span>
+    <h2>Training in pharmaceutical sciences</h2>
+
+    <div class="entry">
+      <div class="entry-date">2024 – 2026</div>
+      <div>
+        <h3>M.S. (Pharm.), Pharmaceutics</h3>
+        <div class="org">National Institute of Pharmaceutical Education and Research (NIPER), S.A.S. Nagar</div>
+        <ul>
+          <li>Admitted via NIPER JEE 2024 — All India Rank 20, a highly competitive national postgraduate entrance exam</li>
+          <li>Thesis supervised by Prof. Arvind K. Bansal, Dept. of Pharmaceutics; co-supervised by Dr. Sundeep Chaurasia</li>
+        </ul>
+        <span class="cgpa">CGPA 9.3 / 10</span>
+      </div>
+    </div>
+
+    <div class="entry">
+      <div class="entry-date">2019 – 2023</div>
+      <div>
+        <h3>Bachelor of Pharmacy</h3>
+        <div class="org">Y.B. Chavan College of Pharmacy, Dr. Babasaheb Ambedkar Marathwada University (BAMU)</div>
+        <ul>
+          <li>Developed and validated a UV-spectroscopic method for quantifying Valsartan in bulk drug and dosage forms, per ICH Q2(R1) guidelines</li>
+        </ul>
+        <span class="cgpa">CGPA 7.86 / 10</span>
+      </div>
+    </div>
+
+    <span class="tag" style="margin-top:44px; display:inline-block;">Experience</span>
+
+    <div class="entry" style="border-top:none; padding-top:8px;">
+      <div class="entry-date">2025</div>
+      <div>
+        <h3>Industrial Internship — Formulation Development &amp; QC</h3>
+        <div class="org">Redcross Formulations, Maharashtra</div>
+        <ul>
+          <li>Hands-on exposure to solid-dosage-form manufacturing, GMP compliance, and in-process QC testing in a commercial pharmaceutical facility</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="entry">
+      <div class="entry-date">2024</div>
+      <div>
+        <h3>Event Manager, AAPS Student Chapter</h3>
+        <div class="org">NIPER S.A.S. Nagar</div>
+        <ul>
+          <li>Co-organised scientific symposia and networking events for pharmaceutical sciences students</li>
+        </ul>
+      </div>
+    </div>
+
+    <span class="tag" style="margin-top:44px; display:inline-block;">Recognition</span>
+    <div class="awards">
+      <div class="award"><b>AIR 20</b><span>NIPER JEE 2024</span></div>
+      <div class="award"><b>AIR 161</b><span>GPAT 2024</span></div>
+      <div class="award"><b>Qualified</b><span>GATE &amp; GAT-B 2024</span></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <span class="tag">Contact</span>
+    <h2>Get in touch</h2>
+    <p class="lede">Open to PhD positions and research collaborations in dissolution science, solid-state pharmaceutics, and formulation development.</p>
+    <div class="contact-grid">
+      <a class="contact-link" href="mailto:swapnil.niper2024@gmail.com"><span class="ic">✉</span> swapnil.niper2024@gmail.com</a>
+      <a class="contact-link" href="https://linkedin.com/in/swapnil-ghuge-a7846823b" target="_blank" rel="noopener"><span class="ic">in</span> LinkedIn</a>
+      <a class="contact-link" href="tel:+917758859725"><span class="ic">☎</span> +91 77588 59725</a>
+      <a class="contact-link" href="#" style="opacity:0.5; pointer-events:none;"><span class="ic">◆</span> Jalna, Maharashtra, India</a>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    <p>© 2026 Swapnil Ghuge. Built with intent, not a template.</p>
+  </div>
+</footer>
+
+</body>
+</html>
